@@ -1,31 +1,24 @@
 @page
-
 @model ProductoModel
 @{
     ViewData["title"] = "Producto";
 }
 
-
 <h1>@Model.Product.Name</h1>
 <p>Precio: @Model.Product.Price.ToString("C") (con IVA: @Model.PriceWithVat.ToString("C"))</p>
-<p class="@(Model.LowStock ? "low-stock" : null)">Stock: @Model.Product.Stock uds</p>
 
 
-@if(@Model.Product.Stock == 0)
+@switch (Model.Level)
 {
-   <p>Agotado</p>
+    case StockLevel.OutOfStock:
+        <p class="out-of-stock">Agotado</p>
+        break;
+    case StockLevel.Low:
+        <p class="low-stock">¡Solo quedan @Model.Product.Stock unidades!</p>
+        <button>Añadir al pedido</button>
+        break;
+    default:
+        <p>Stock: @Model.Product.Stock uds</p>
+        <button>Añadir al pedido</button>
+        break;
 }
-
-else if (@Model.LowStock) {
-      <p>Solo quedan @Model.Product.Stock</p>
-      <button @(Model.Product.Stock)>Añadir al pedido</button>
-}
-
-else
-{
-    <p>@Model.Product.Stock</p>
-    <button @(Model.Product.Stock)>Añadir al pedido</button>
-}
-
-
-

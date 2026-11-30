@@ -3,13 +3,34 @@
 @model CatalogoModel
 
 @{
-    ViewData ["Title"] = "Catálogo";
+    ViewData["Title"] = "Catálogo";
 }
 
-<table>
-<tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr>
-<tr><td>Caja M</td><td>Embalaje</td><td>2,50 €</td><td>8</td></tr>
-<tr><td>Caja L</td><td>Embalaje</td><td>3,10 €</td><td>120</td></tr>
-<tr><td>Film para palés</td><td>Embalaje</td><td>12,50 €</td><td>30</td></tr>
-@* ...y así con cada producto *@
-</table>
+@if (Model.Products.Count == 0)
+{
+    <p>No hay productos en el catálogo.</p>
+}
+else
+{
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+        </tr>
+        @for (int i = 0; i < Model.Products.Count; i++)
+        {
+            Product product = Model.Products[i];
+            <tr class="@(product.Level ==  StockLevel.Low ? "low-stock" : null)">
+                <td>@(i + 1)</td>
+                <td>@product.Name</td>
+                <td>@product.Category</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>@product.Stock</td>
+            </tr>
+        }
+    </table>
+    <p>Valor total del stock: @Model.TotalValue.ToString("C")</p>
+}

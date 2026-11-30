@@ -48,4 +48,34 @@ public class Catalog
         }
         ];
 
+    public static int CountProducts() => Products.Count;
+
+    public static int CountLowStockProducts()
+    {
+        int count = 0;
+
+        foreach (var Product in Products)
+        {
+            if(Product.Level == StockLevel.Low)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+    
+        public static int CountOutOfStockProducts()
+    {
+        int count = 0;
+
+        foreach (var Product in Products)
+        {
+            if(Product.Level == StockLevel.OutOfStock)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+    
 }

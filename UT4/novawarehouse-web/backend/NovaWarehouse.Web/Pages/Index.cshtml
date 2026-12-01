@@ -1,4 +1,6 @@
 @page
+
+@model IndexModel
 @{
     ViewData["title"] = "Inicio";
 
@@ -7,3 +9,6 @@
 <h1>NovaWarehouse</h1>
 <p>Sistema de gestión de almacenes.</p>
 <p>Página generada a las @DateTime.Now.ToString("HH:mm:ss")</p>
+
+@* Pages/Index.cshtml: @model IndexModel, debajo de @page *@
+<p>Productos: @Model.ProductCount · Con poco stock: @Model.LowStockCount · Agotados: @Model.OutOfStockCount</p>

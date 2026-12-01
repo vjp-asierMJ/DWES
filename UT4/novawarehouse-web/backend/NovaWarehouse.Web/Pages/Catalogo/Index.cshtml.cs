@@ -10,7 +10,7 @@ public class CatalogoModel : PageModel
     public void OnGet()
     {
         Products = Catalog.Products;
-        TotalValue = Products.Sum(p => p.Price * p.Stock);
+        TotalValue = Catalog.TotalValue();
 
         CountByCategory = 
         Products.GroupBy(p => p.Category).ToDictionary(g => g.Key, g => g.Count());

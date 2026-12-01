@@ -28,9 +28,14 @@ else
                 <td>@product.Name</td>
                 <td>@product.Category</td>
                 <td>@product.Price.ToString("C")</td>
-                <td>@product.Stock</td>
+                <td>@Units(product.Stock)</td>
             </tr>
         }
     </table>
     <p>Valor total del stock: @Model.TotalValue.ToString("C")</p>
+}
+
+
+@functions {
+string Units(int count) => count == 1 ? "1 unidad" : $"{count} unidades";
 }

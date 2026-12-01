@@ -20,7 +20,7 @@ public class Catalog
             Name = "Caja L",
             Category = "Embalaje",
             Price = 3.10m,
-            Stock = 120
+            Stock = 1
         },
         new Product
         {
@@ -49,33 +49,9 @@ public class Catalog
         ];
 
     public static int CountProducts() => Products.Count;
+    public static Product? FindById(int id) => Products.FirstOrDefault(p => p.Id == id);
+    public static decimal TotalValue() => Products.Sum(p => p.Price * p.Stock);
+    public static int CountByLevel(StockLevel level) => Products.Count(p => p.Level == level);
 
-    public static int CountLowStockProducts()
-    {
-        int count = 0;
 
-        foreach (var Product in Products)
-        {
-            if(Product.Level == StockLevel.Low)
-            {
-                count++;
-            }
-        }
-        return count;
-    }
-    
-        public static int CountOutOfStockProducts()
-    {
-        int count = 0;
-
-        foreach (var Product in Products)
-        {
-            if(Product.Level == StockLevel.OutOfStock)
-            {
-                count++;
-            }
-        }
-        return count;
-    }
-    
 }

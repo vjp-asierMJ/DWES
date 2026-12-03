@@ -7,6 +7,7 @@ public class IndexModel : PageModel
 {
     public int ProductCount { get; private set; }
     public int LowStockCount { get; private set; }
+    
     public int OutOfStockCount { get; private set; }
     public void OnGet()
     {

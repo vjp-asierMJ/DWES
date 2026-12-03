@@ -49,6 +49,11 @@ public class Catalog
         ];
 
     public static int CountProducts() => Products.Count;
+
+    /// <summary>Busca un producto del catálogo por su identificador.</summary>
+    /// <param name="id">El identificador del producto.</param>
+    /// <returns>El producto, o <c>null</c> si no hay ninguno con ese identificador.</returns>
+
     public static Product? FindById(int id) => Products.FirstOrDefault(p => p.Id == id);
     public static decimal TotalValue() => Products.Sum(p => p.Price * p.Stock);
     public static int CountByLevel(StockLevel level) => Products.Count(p => p.Level == level);

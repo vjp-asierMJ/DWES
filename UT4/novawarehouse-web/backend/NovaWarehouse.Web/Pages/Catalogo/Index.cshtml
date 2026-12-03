@@ -19,6 +19,7 @@ else
             <th>Categoría</th>
             <th>Precio</th>
             <th>Stock</th>
+            <th>Level</th>
         </tr>
         @for (int i = 0; i < Model.Products.Count; i++)
         {
@@ -29,6 +30,7 @@ else
                 <td>@product.Category</td>
                 <td>@product.Price.ToString("C")</td>
                 <td>@Units(product.Stock)</td>
+                <td>@await Html.PartialAsync("_StockBadge", product.Level)</td>
             </tr>
         }
     </table>

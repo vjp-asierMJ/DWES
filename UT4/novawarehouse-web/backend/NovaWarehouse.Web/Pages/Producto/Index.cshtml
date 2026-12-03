@@ -7,18 +7,10 @@
 <h1>@Model.Product.Name</h1>
 <p>Precio: @Model.Product.Price.ToString("C") (con IVA: @Model.PriceWithVat.ToString("C"))</p>
 
-
-@switch (Model.Product.Level)
+@* Producto.cshtml *@
+<p>Stock: @await Html.PartialAsync("_StockBadge", Model.Product.Level)</p>
+@if (Model.Product.Level != StockLevel.OutOfStock)
 {
-    case StockLevel.OutOfStock:
-        <p class="out-of-stock">Agotado</p>
-        break;
-    case StockLevel.Low:
-        <p class="low-stock">¡Solo quedan @Model.Product.Stock unidades!</p>
-        <button>Añadir al pedido</button>
-        break;
-    default:
-        <p>Stock: @Model.Product.Stock uds</p>
-        <button>Añadir al pedido</button>
-        break;
+<button>Añadir al pedido</button>
 }
+

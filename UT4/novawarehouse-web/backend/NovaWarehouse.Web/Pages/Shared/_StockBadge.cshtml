@@ -1,0 +1,14 @@
+@* Pages/Shared/_StockBadge.cshtml *@
+@model StockLevel
+@switch (Model)
+{
+    case StockLevel.OutOfStock:
+        <span class="out-of-stock">Agotado</span>
+        break;
+    case StockLevel.Low:
+        <span class="low-stock">Poco stock</span>
+        break;
+    default:
+        <span>Disponible</span>
+        break;
+}

@@ -26,7 +26,7 @@ else
             Product product = Model.Products[i];
             <tr class="@(product.Level ==  StockLevel.Low ? "low-stock" : null)">
                 <td>@(i + 1)</td>
-                <td>@product.Name</td>
+                <td><a href="/producto/@product.Id">@product.Name</a></td>
                 <td>@product.Category</td>
                 <td>@product.Price.ToString("C")</td>
                 <td>@Units(product.Stock)</td>
